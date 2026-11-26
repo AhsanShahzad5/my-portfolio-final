@@ -64,25 +64,26 @@ export const projectsData = [
     id: 14,
     title: "PsyLink: A Mental Wellness Platform with an AI Companion",
     summary:
-      "My final-year project: a mental health web platform with anonymous therapy sessions, an AI-powered Vent Buddy and a community, built with anonymity and data security in mind.",
+      "My final-year project: a mental health platform where people can see a professional, talk to an AI companion or share with a community, without having to reveal who they are.",
     details:
-      'PsyLink lets people get mental health support without exposing who they are. Users can join anonymous therapy sessions, talk to an AI "Vent Buddy" powered by Gemini 2.0, and share experiences in a community, while patients and professionals get the tools they need on the same platform.',
+      'In Pakistan, seeing a psychologist still carries real shame, and many people who need help never book a session because they are afraid of being seen, named or judged. PsyLink was built around that problem, so anonymity was the core requirement rather than a feature added at the end. Patients can book a therapy session anonymously and meet the professional over a live video call, talk things through with an AI "Vent Buddy" powered by Gemini 2.0 Flash when they are not ready for a session, or share experiences in a community. Doctors and admins work on the same platform, each with their own tools. We built it as a team of four over the final year of my degree.',
     highlights: [
-      "Anonymous therapy sessions, an AI-powered Vent Buddy and a community for sharing experiences, with anonymity and data security built in.",
-      "Appointment scheduling and calendar management, secure payments, and video, voice and chat sessions between patients and mental health professionals.",
-      "Tools for users: mood tracking, therapeutic exercise monitoring, journaling and prescription management, to track progress over time.",
-      "Role-based access for patients, doctors and admins, plus real-time notifications and data analytics.",
+      "Live therapy sessions, the hardest part of the project: every paid booking creates a unique session ID that becomes a private room, and both the patient and the doctor get a confirmation email with the session details. The call runs peer to peer over WebRTC, with a Socket.IO server handling the connection setup (joining the room, finding the other person, exchanging the call offer and answer, and renegotiating when the connection changes mid-call), and a live chat runs alongside it with mute and camera controls.",
+      "Anonymity by design: a patient can book any session anonymously, and the appointment replaces their name with \"Anonymous\" before it is saved, so the doctor's side never receives it.",
+      "Three roles on one backend: patients, doctors and admins each get their own layout, routes and dashboards. A JWT in a cookie authenticates every request and role checks guard every protected endpoint, across 9 REST modules and 16 MongoDB models.",
+      "Payments before bookings: sessions are paid through Stripe, and an appointment is only confirmed after the server has checked with Stripe that the payment succeeded.",
+      "Care tools that track progress over time: mood logging with charts, journaling and notes, prescriptions, therapeutic exercise programs and downloadable PDF reports, plus availability calendars and payment and review analytics for doctors, and an admin panel for doctors, patients, sessions, payments and complaints.",
     ],
     tags: ["AI", "Web"],
     tier: "featured",
     badges: ["FYP"],
     type: "Full-stack web platform with AI features",
-    role: "Final-year project",
+    role: "Final-year project, team of 4",
     links: [
       { label: "Frontend", url: gh("PsyLink-Frontend") },
       { label: "Backend", url: gh("PsyLink-Backend") },
     ],
-    techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Gemini", "Tailwind CSS", "TypeScript", "Shadcn UI"],
+    techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "TypeScript", "Socket.io", "WebRTC", "Stripe", "Gemini", "Tailwind CSS", "Shadcn UI"],
   },
 
   // ---------- AI: agents and LLM tooling ----------
